@@ -1,0 +1,1 @@
+{"name":"bizhar-bingo","version":"2.0.0","private":true,"scripts":{"dev":"node server.cjs","start":"node server.cjs"},"engines":{"node":">=22"}}

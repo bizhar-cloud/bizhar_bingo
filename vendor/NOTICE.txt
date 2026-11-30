@@ -1,0 +1,4 @@
+Agora Web SDK for browser voice chat, version 4.20.2
+Copyright Agora Inc. Distributed from the original game's official SDK URL.
+https://download.agora.io/sdk/release/AgoraRTC_N-4.20.2.js
+Agora developer resources and terms are available at https://www.agora.io/
