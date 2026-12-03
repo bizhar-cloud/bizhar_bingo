@@ -236,7 +236,7 @@
     animating=true;pendingReveal=previous;renderGame();BingoDrum.spin(last,state.maxNumbers,state.drawnNumbers.slice(0,-1),()=>{
       animating=false;pendingReveal=null;if(screen!=='game'||!state)return;renderGame();
       sound(fresh.length?'safe':'draw');speak(last);
-      if(fresh.length && config.alerts.win){confetti();if(!score.finished||!config.alerts.lose)notice('پیرۆزە! '+fresh.map(id=>state.players[id].name).join('، ')+' قورتال بوو.');}
+      if(fresh.length && config.alerts.win){confetti();if(!score.finished||!config.alerts.lose)notice('پیرۆزە! '+fresh.map(id=>state.players[id].name).join('، ')+'سەرکەفتی.');}
       if(score.finished && config.alerts.lose)resultDialog();
     });
   }
@@ -277,7 +277,7 @@
   }
   function confirmBox(title,text,fn){
     const box=showDialog('confirm',title);box.append(el('p','',text));const row=el('div','dialog-actions');
-    row.append(button('confirm','بەلێ','check','primary'),button('close','پاڤە',null));box.append(row);promptAction=fn;
+    row.append(button('confirm','بەلێ','check','primary'),button('close','نەخێر',null));box.append(row);promptAction=fn;
   }
   function addDialog(id=null){
     if(!localEditable())return;
@@ -288,7 +288,7 @@
     const nums=el('div','number-fields');nums.id='playerNumbers';fieldNumbers(nums,player?.numbers||['','',''],state.maxNumbers);fs.append(nums);
     const hint=el('p','form-help','ب کێمی ژمارەیەکێ هەلبژێرە. هەر ژمارە بۆ یاریزانەکێ بتنێیە.');
     const add=button('more','خانەیەکا دی','plus','small-btn');const row=el('div','dialog-actions');
-    const save=button('','پاشەکەفتکرن','check','primary');save.removeAttribute('data-action');save.type='submit';row.append(save,button('close','پاڤە',null));
+    const save=button('','خەزنکرن','check','primary');save.removeAttribute('data-action');save.type='submit';row.append(save,button('close','نەخێر',null));
     form.append(label,input,fs,hint,add,row);box.append(form);input.focus({preventScroll:true});
   }
   function settings(){
@@ -335,10 +335,10 @@
     box.append(button('about','دەربارەی گەشەپێدەر','help','text-btn'));
   }
   function help(){
-    const box=showDialog('help','چەوا بینگۆ بلێزم؟'),ol=el('ol','steps');
+    const box=showDialog('help','چەوا یاریا بینگۆ بکەم؟'),ol=el('ol','steps');
     ['ئۆفلاین بۆ یاریێ ل سەر ئامێرەکێ هەلبژێرە. بۆ یاریێ ژ ئامێرێن جودا، ژوورەکا ئۆنلاین ڤەکە و کۆدی بدە هەڤالان.',
      'ب کێمی دوو یاریزان پێدڤی نە. هەر یاریزان ناڤ و ژمارەیێن خۆ هەلدبژێریت. هەر ژمارە بۆ یاریزانەکێ بتنێیە.',
-     'ژمارەیان ب دەست یان ئۆتۆماتیک ڕاکێشە. دەمێ هەمی ژمارەیێن تە دەرکەڤن، تو قورتال دبی. دەمێ بتنێ یاریزانەک بمینیت، دەورە ب دوماهی دهێت.'].forEach(t=>ol.append(el('li','',t)));
+     'ژمارەیان ب دەست یان ئۆتۆماتیک ڕاکێشە. دەمێ هەمی ژمارەیێن تە دەرکەڤن، تو ب سەردکەڤی. دەمێ بتنێ یاریزانەک بمینیت، دەورە ب دوماهی دهێت.'].forEach(t=>ol.append(el('li','',t)));
     box.append(ol,button('install','دانان ل سەر شاشا سەرەکی','plus','small-btn'));
   }
   function about(){
@@ -369,14 +369,14 @@
     const row=el('div','dialog-actions');if(host())row.append(button('reset','دەورەیەکا نوی','refresh','primary'));row.append(button('close','دیتنا تەختەیێ','grid'));box.append(card,row);
   }
   function reset(){
-    stopAuto();confirmBox('دەورەیەکا نوی','ژمارەیێن دەرکەفتی دێ هێنە پاککرن. ناڤێن یاریزانان دێ مینن.',async()=>{
+    stopAuto();confirmBox('دەورەیەکا نوی','ژمارەیێن دەرکەفتی دێ هێنە ژێبرن. ناڤێن یاریزانان دێ مینن.',async()=>{
       cancelSpin();
       if(mode==='online')await act({type:'reset'});else{G.restart(state,false);saveLocal();currentTab='board';renderGame();}
     });
   }
   function chat(){
     const box=showDialog('chat','چاتا ژوورێ');const log=el('div','chat-log');log.id='chatLog';log.setAttribute('role','log');log.setAttribute('aria-live','polite');
-    const form=el('form','chat-form');form.id='chatForm';const i=el('input');i.id='chatText';i.dir='auto';i.maxLength=500;i.required=true;i.setAttribute('aria-label','نامە');i.placeholder='نامەیەکێ بنڤیسە…';const send=el('button','primary','بفرێکە');form.append(i,send);
+    const form=el('form','chat-form');form.id='chatForm';const i=el('input');i.id='chatText';i.dir='auto';i.maxLength=500;i.required=true;i.setAttribute('aria-label','نامە');i.placeholder='نامەیەکێ بنڤیسە…';const send=el('button','primary','بهنێرە');form.append(i,send);
     const emojis=el('div','reaction-row');for(const e of G.emojis){const b=button('react',e,null,'');b.dataset.emoji=e;emojis.append(b);}box.append(log,form,emojis);unread=0;$('unread').hidden=true;chatStamp='';renderChat();
   }
   function renderChat(){
@@ -401,7 +401,7 @@
     catch{const box=showDialog('copy',title),field=el('input');field.dir='ltr';field.value=text;field.readOnly=true;box.append(field);field.focus();field.select();}
   }
   async function share(){if(!/^https?:$/.test(location.protocol))throw Error('FILE');const u=new URL('.',location.href);if(session)u.searchParams.set('room',session.roomCode);
-    if(navigator.share){try{await navigator.share({title:'Bizhar Bingo',text:'دگەل من بینگۆ بلێزە.',url:u.href});return;}catch(e){if(e.name==='AbortError')return;}}
+    if(navigator.share){try{await navigator.share({title:'Bizhar Bingo',text:'دگەل من یاریا بینگۆ بکە.',url:u.href});return;}catch(e){if(e.name==='AbortError')return;}}
     await copy(u.href,'لینکا یاریێ');
   }
   const mobileLandscape=matchMedia('(orientation:landscape) and (max-height:600px) and (max-width:1150px) and (pointer:coarse)');
@@ -487,7 +487,7 @@
         case 'playerForm':{
           if(!localEditable())return;
           const id=editId||G.id();state.players[id]=G.ticket($('playerName').value,valuesOf($('playerNumbers')),state,id);
-          saveLocal();closeDialog();currentTab=G.playerList(state).length===2?'board':'players';renderGame();notice('یاریزان هاتە پاشەکەفتکرن');break;
+          saveLocal();closeDialog();currentTab=G.playerList(state).length===2?'board':'players';renderGame();notice('یاریزان هاتە هلگرتن');break;
         }
         case 'settingsForm':{
           const speed=$('sSpeed')?G.integer($('sSpeed').value):config.speed;
